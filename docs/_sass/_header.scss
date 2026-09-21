@@ -1,61 +1,75 @@
-header {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: .1rem solid $secondary-color;
-  padding-top: 2.2rem;
-  padding-bottom: 2.2rem;
+.masthead {
+  padding-bottom: 3.5rem;
 }
 
-.name-wrapper {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+.name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.015em;
 }
 
-.title {
-  font-size: 2.2rem;
+.role {
+  margin: .75rem 0 0;
+  font-size: 1.0625rem;
+  color: var(--muted);
 }
 
-.sub-title {
-  font-size: 1.2rem;
-  margin-top: .8rem;
+.role-sep {
+  margin: 0 .5em;
+  color: var(--subtle);
 }
 
 .contact {
-  font-size: 1rem;
-  padding-top: 1rem;
-}
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .9375rem;
+  color: var(--muted);
 
-.contact-item {
-  margin-top: .4rem;
-
-  &:nth-child(1) {
-    margin-top: 0;
+  a,
+  li > span {
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
   }
 
-  &:a {
-    color: inherit;
-    text-decoration: none;
+  .icon {
+    width: .95em;
+    height: .95em;
+    color: var(--subtle);
+    transition: color .15s ease;
+  }
+
+  a:hover,
+  a:hover .icon {
+    color: var(--fg);
   }
 }
 
-@media screen and (max-width: $breakpoint) {
-  header {
+@media (max-width: $breakpoint) {
+  .masthead {
+    padding-bottom: 2.5rem;
+  }
+
+  .name {
+    font-size: 2.375rem;
+  }
+
+  .role-sep {
+    display: none;
+  }
+
+  .role-org {
     display: block;
-    padding-bottom: 1rem;
-  }
-
-  .name-wrapper {
-    text-align: center;
-    padding-bottom: 2rem;
   }
 
   .contact {
-    padding-top: 1rem;
-    border-top: .1rem solid $secondary-color;
-  }
-
-  .contact-item {
-    padding-top: .2rem;
-    padding-left: .4rem;
+    gap: .5rem 1.5rem;
   }
 }

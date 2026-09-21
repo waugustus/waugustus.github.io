@@ -1,95 +1,90 @@
 ---
 layout: default
 ---
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.google_analytics }}" height="0" width="0"
-      style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-  <div class="container">
-    <header>
-      <div class="name-wrapper">
-        <div id="fullname" class="title">
-          {{ site.data.resume.name }}
-        </div>
-        <div id="jobtitle" class="sub-title">
-          {{ site.data.resume.jobtitle }}
-        </div>
-        <div id="company" class="sub-title">
-          {{ site.data.resume.company }}
-        </div>
-      </div>
-      <div id="contact" class="contact">
-        <br>
-        {% for item in site.data.resume.contact %}
-        <div class="contact-item">
-          {% if item.link %}
-          <a href="{{ item.link }}">
-            {% endif %}
-            <i class="fa {{ item.icon }} aria-hidden=true"></i> {{ item.text }}
-            {% if item.link %}
-          </a>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </div>
-    </header>
+{%- assign resume = site.data.resume -%}
+<header class="masthead">
+  <h1 class="name">{{ resume.name }}</h1>
+  <p class="role">
+    <span>{{ resume.jobtitle }}</span><span class="role-sep" aria-hidden="true">&middot;</span><span class="role-org">{{ resume.company }}</span>
+  </p>
+  <ul class="contact" role="list">
+    {%- for item in resume.contact %}
+    <li>
+      {%- if item.email %}
+      <span class="email">{% include icon.html name=item.icon %}<span>{{ item.email }}</span></span>
+      {%- elsif item.link %}
+      <a href="{{ item.link }}">{% include icon.html name=item.icon %}<span>{{ item.text }}</span></a>
+      {%- else %}
+      <span>{% include icon.html name=item.icon %}<span>{{ item.text }}</span></span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <script>
+    // Emails are written as "user [at] domain" in the page source; show them as normal mailto links.
+    document.querySelectorAll('.contact .email').forEach(function (el) {
+      var label = el.querySelector('span');
+      var address = label.textContent.replace(/\s*\[at\]\s*/, '@');
+      var link = document.createElement('a');
+      link.href = 'mailto:' + address;
+      label.textContent = address;
+      while (el.firstChild) link.appendChild(el.firstChild);
+      el.replaceWith(link);
+    });
+  </script>
+</header>
 
-    <section id="about">
-      <div class="section-title">
-        About
-      </div>
-      <div class="section-content">
-        {{ site.data.resume.about }}
-      </div>
-    </section>
+<main>
+  <section class="section" id="about">
+    <h2 class="section-title">About</h2>
+    <div class="section-body prose">
+      <p>{{ resume.about }}</p>
+    </div>
+  </section>
 
-    <section id="publications">
-      <div class="section-title">
-        Publications
-      </div>
-      <div class="section-content">
-        {% for pub in site.data.resume.publications %}
-        <div class="block">
-          <div class="block-title">
-            {{ pub.title }} {% if pub.pdf %}[<a class="href" href="{{ pub.pdf }}">PDF</a>]{% endif %} {% if pub.code %}[<a
-              class="href" href="{{ pub.code }}">CODE</a>]{% endif %}
-          </div>
-          <div class="block-content">
-            {{ pub.authors }}
-          </div>
-          <div class="block-content">
-            {{ pub.booktitle }}
-          </div>
-          {% if pub.award %}
-          <div class="block-content">
-            {{ pub.award }}
-          </div>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </div>
-    </section>
+  <section class="section" id="publications">
+    <h2 class="section-title">Publications</h2>
+    <div class="section-body">
+      <ol class="pubs" role="list">
+        {%- for pub in resume.publications %}
+        <li class="pub">
+          <h3 class="pub-title">{{ pub.title }}</h3>
+          <p class="pub-authors">{{ pub.authors }}</p>
+          <p class="pub-venue">{{ pub.booktitle }}</p>
+          {%- if pub.venue or pub.pdf or pub.code %}
+          <p class="pub-links">
+            {%- if pub.venue %}<span class="badge">{{ pub.venue }}</span>{% endif -%}
+            {%- if pub.pdf %}<a href="{{ pub.pdf }}">Paper{% include icon.html name="external" %}</a>{% endif -%}
+            {%- if pub.code %}<a href="{{ pub.code }}">Code{% include icon.html name="external" %}</a>{% endif -%}
+          </p>
+          {%- endif %}
+          {%- if pub.award %}
+          <p class="award">{% include icon.html name="award" %}<span>{{ pub.award }}</span></p>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- assign all_authors = resume.publications | map: "authors" | join: " " %}
+      {%- if all_authors contains "<sup>*</sup>" %}
+      <p class="footnote"><sup>*</sup>&thinsp;Corresponding author</p>
+      {%- endif %}
+    </div>
+  </section>
 
-    <section id="services">
-      <div class="section-title">
-        Services
-      </div>
-      <div class="section-content">
-        {% for ser in site.data.resume.services %}
-        <div class="block">
-          <div class="block-title">
-            {{ ser.booktitle }}
-          </div>
-          <div class="block-content">
-            {{ ser.job }}
-          </div>
-          {% if ser.award %}
-          <div class="award">
-            <i class="fa fa-thumbs-up"></i> {{ ser.award }}
-          </div>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </div>
-    </section>
-  </div>
+  <section class="section" id="services">
+    <h2 class="section-title">Services</h2>
+    <div class="section-body">
+      <ul class="services" role="list">
+        {%- for ser in resume.services %}
+        <li class="service">
+          <span class="service-venue">{{ ser.booktitle }}</span>
+          <span class="service-role">
+            {{- ser.job -}}
+            {%- if ser.award %}<span class="award">{% include icon.html name="award" %}<span>{{ ser.award }}</span></span>{% endif -%}
+          </span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+</main>

@@ -1,53 +1,109 @@
+:root {
+  --bg: #fbfbfa;
+  --fg: #1c1c1b;
+  --muted: #62625e;
+  --subtle: #73736e;
+  --rule: #e7e7e3;
+  --rule-strong: #c9c9c4;
+  --accent: #2350b8;
+  --accent-soft: #edf2fc;
+  --award: #8c5b00;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131312;
+    --fg: #ececea;
+    --muted: #a3a39e;
+    --subtle: #8a8a85;
+    --rule: #2a2a28;
+    --rule-strong: #4a4a46;
+    --accent: #8ab4f8;
+    --accent-soft: #1c2433;
+    --award: #e0b35a;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
-  width: 100%;
-  font-size: 14px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  text-align: center;
-  width: 100%;
-  font-family: "Noto Sans", "Segoe UI", Roboto, Helvetica, "Hiragino Sans GB", "Microsoft Yahei", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  font-size: 1rem;
   margin: 0;
-  color: $main-color;
-  background-color: $background-color;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
+  transition: color .15s ease, text-decoration-color .15s ease;
 
-  &:hover {
-    text-decoration: underline;
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-.container {
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 1rem;
-  max-width: $breakpoint;
-  text-align: left;
+sup {
+  font-size: .7em;
+  line-height: 0;
 }
 
-@media screen and (max-width: $breakpoint) {
-  html {
-    font-size: 12px;
-  }
+::selection {
+  background-color: var(--accent-soft);
+}
 
-  .container {
-    padding-left: .4rem;
-    padding-right: .4rem;
+.page {
+  max-width: 49rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem 2.5rem;
+}
+
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+@media (max-width: $breakpoint) {
+  .page {
+    padding: 3.5rem 1.25rem 2rem;
   }
 }
 
 @media print {
-  html {
-    font-size: 12px;
+  :root {
+    --bg: #fff;
+    --fg: #000;
+    --muted: #333;
+    --subtle: #555;
+    --accent: #000;
+    --accent-soft: transparent;
   }
 
-  .print {
-    display: none;
+  .page {
+    max-width: none;
+    padding: 0;
   }
 }

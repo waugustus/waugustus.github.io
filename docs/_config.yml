@@ -28,7 +28,9 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
-color: blue
+sass:
+  style: compressed
+
 google_analytics: GTM-TNGJRLWW
 
 # Exclude from processing.
