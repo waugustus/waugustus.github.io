@@ -27,6 +27,8 @@ publications:
     authors: Xiaoling Zhang, Jian Sun, <u>Dawei Wang</u><sup>*</sup>, Chongyu Wang, Li Chen<sup>*</sup>, Zhaoteng Yan, Peipei Liu, Lixiao Zhang, Dan Li
     venue: CCS'26
     booktitle: Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security
+    pdf: https://arxiv.org/pdf/2609.12457
+    code: https://github.com/NASP-THU/Hieronym
   - title: "The CodeInverter Suite: Structure- and Data-Aware Binary Decompilation with Efficient LLMs"
     authors: Peipei Liu, Jian Sun, Rongkang Sun, Li Chen, Zhaoteng Yan, Xiaoling Zhang, <u>Dawei Wang</u>, Dapeng Sun, Peizheng Zhang, Dan Li
     venue: ASE'26
