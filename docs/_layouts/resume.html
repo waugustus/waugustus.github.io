@@ -77,7 +77,7 @@ layout: default
       <ul class="services" role="list">
         {%- for ser in resume.services %}
         <li class="service">
-          <span class="service-venue">{{ ser.booktitle }}</span>
+          <span class="service-venue">{% if ser.link %}<a href="{{ ser.link }}">{{ ser.booktitle }}</a>{% else %}{{ ser.booktitle }}{% endif %}</span>
           <span class="service-role">
             {{- ser.job -}}
             {%- if ser.award %}<span class="award">{% include icon.html name="award" %}<span>{{ ser.award }}</span></span>{% endif -%}

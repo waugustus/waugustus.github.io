@@ -15,7 +15,7 @@ contact:
   - icon: fa-github
     text: waugustus
     link: https://github.com/waugustus
-about: "Dawei Wang is an Assistant Researcher at the Beijing Zhongguancun Laboratory. He earned his Bachelor's degree from <a class=\"href\" href=\"https://english.hust.edu.cn\">Huazhong University of Science and Technology</a> in 2017 and completed his Ph.D. at the <a class=\"href\" href=\"https://english.ucas.ac.cn\">University of the Chinese Academy of Sciences</a> in 2023, under the supervision of Professor <a class=\"href\" href=\"https://kaichen.org\">Kai Chen</a>. His research interests primarily focus on software security and natural language processing."
+about: "Dawei Wang is an Associate Researcher at the Beijing Zhongguancun Laboratory. He earned his Bachelor's degree from <a class=\"href\" href=\"https://english.hust.edu.cn\">Huazhong University of Science and Technology</a> in 2017 and completed his Ph.D. at the <a class=\"href\" href=\"https://english.ucas.ac.cn\">University of the Chinese Academy of Sciences</a> in 2023, under the supervision of Professor <a class=\"href\" href=\"https://kaichen.org\">Kai Chen</a>. His research interests primarily focus on software security and natural language processing."
 # Publication fields:
 #   title, authors  wrap your own name in <u></u>; mark corresponding authors with <sup>*</sup>
 #   venue           short name shown as a badge, e.g. CCS'26
@@ -63,7 +63,15 @@ publications:
     venue: USENIX Security'20
     booktitle: Proceedings of the 29th USENIX Conference on Security Symposium
     pdf: https://www.usenix.org/system/files/sec20-zong.pdf
+# Service fields:
+#   booktitle  venue or project name, shown in the left column
+#   job        the role
+#   link       optional link on the name
+#   award      optional
 services:
+  - booktitle: libtiff
+    job: Developer
+    link: https://gitlab.com/libtiff/libtiff
   - booktitle: USENIX Security'27
     job: Program Committee
   - booktitle: USENIX Security'23
