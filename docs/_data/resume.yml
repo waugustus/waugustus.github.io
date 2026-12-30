@@ -15,7 +15,7 @@ contact:
   - icon: fa-github
     text: waugustus
     link: https://github.com/waugustus
-about: "Dawei Wang is an Associate Researcher at the Beijing Zhongguancun Laboratory. He earned his Bachelor's degree from <a class=\"href\" href=\"https://english.hust.edu.cn\">Huazhong University of Science and Technology</a> in 2017 and completed his Ph.D. at the <a class=\"href\" href=\"https://english.ucas.ac.cn\">University of the Chinese Academy of Sciences</a> in 2023, under the supervision of Professor <a class=\"href\" href=\"https://kaichen.org\">Kai Chen</a>. His research interests primarily focus on software security and natural language processing."
+about: "Dawei Wang is an Associate Researcher at the Beijing Zhongguancun Laboratory. He earned his Bachelor's degree from <a href=\"https://english.hust.edu.cn\">Huazhong University of Science and Technology</a> in 2017 and completed his Ph.D. at the <a href=\"https://english.ucas.ac.cn\">University of the Chinese Academy of Sciences</a> in 2023, under the supervision of Professor <a href=\"https://kaichen.org\">Kai Chen</a>. His research interests primarily focus on software security and natural language processing. He is a developer of <a href=\"https://gitlab.com/libtiff/libtiff\">libtiff</a> and serves on the program committee of USENIX Security'27."
 # Publication fields:
 #   title, authors  wrap your own name in <u></u>; mark corresponding authors with <sup>*</sup>
 #   venue           short name shown as a badge, e.g. CCS'26
