@@ -79,7 +79,3 @@ services:
   - booktitle: USENIX Security'22
     job: Artifact Evaluation Committee
     award: Distinguished Artifact Reviewer Award
-  - booktitle: CPSIoTSec'20
-    job: Subreviewer
-  - booktitle: Globecom'20
-    job: Subreviewer
